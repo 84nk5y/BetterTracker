@@ -218,6 +218,18 @@ QuestLogMicroButton:HookScript("OnEnter", function(self)
     end
 end)
 
+local function OpenWorldQuestsPanel()
+    QuestMapFrame.WorldQuestsPanel:RefreshList()
+
+    QuestMapFrame:SetDisplayMode(TAB_DISPLAY_MODE)
+end
+
+QuestLogMicroButton:HookScript("OnClick", function(self)
+    if IsShiftKeyDown() then
+        OpenWorldQuestsPanel()
+    end
+end)
+
 
 WorldQuestTabMixin = {}
 
@@ -234,9 +246,7 @@ function WorldQuestTabMixin:OnClick()
     if IsShiftKeyDown() then
         WorldQuestTracker:ResetQuests()
     else
-        QuestMapFrame.WorldQuestsPanel:RefreshList()
-
-        QuestMapFrame:SetDisplayMode(TAB_DISPLAY_MODE)
+        OpenWorldQuestsPanel()
     end
 end
 

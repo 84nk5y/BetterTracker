@@ -8,6 +8,7 @@
             <KeyValue key="activeAtlas" value="coin-gold" type="string"/>
             <KeyValue key="inactiveAtlas" value="coin-gold" type="string"/>
             <KeyValue key="tooltipText" value="World Quests" type="string"/>
+            <KeyValue key="smartNavigationIgnored" value="true" type="boolean"/>
         </KeyValues>
         <Anchors>
             <Anchor point="TOP" relativeKey="$parent.MapLegendTab" relativePoint="BOTTOM" x="0" y="-3"/>
