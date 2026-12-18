@@ -1,12 +1,10 @@
 local ADDON_NAME, ADDON_DATA = ...
 local ADDON_MSG = "|cffB0C4DE["..ADDON_NAME.."]|r"
 
+local SavedVars = nil
+
 local TAB_DISPLAY_MODE = 4
 local SCAN_RATE = 5 * 60
-
-
-BT_SavedVars = BT_SavedVars or { WorldQuestTracker = { MinGoldReward = 500 * 10000 } }
-local SavedVars = BT_SavedVars.WorldQuestTracker
 
 
 local function QuestSortKey(minutes)
@@ -28,7 +26,7 @@ function WorldQuestTrackerMixin:Setup()
 
     self.worldQuestBadge = self:CreateBadge("TOP")
 
-    self:RegisterEvent("VARIABLES_LOADED")
+    self:RegisterEvent("ADDON_LOADED")
     self:RegisterEvent("PLAYER_ENTERING_WORLD")
     self:RegisterEvent("QUEST_DATA_LOAD_RESULT")
     self:RegisterEvent("QUEST_TURNED_IN")
@@ -172,7 +170,10 @@ function WorldQuestTrackerMixin:ResetQuests()
 end
 
 function WorldQuestTrackerMixin:OnEvent(event, ...)
-    if event == "VARIABLES_LOADED" then
+    if event == "ADDON_LOADED" and ... == ADDON_NAME then
+        self:UnregisterEvent("ADDON_LOADED")
+
+        BT_SavedVars = BT_SavedVars or { WorldQuestTracker = { MinGoldReward = 500 * 10000 } }
         SavedVars = BT_SavedVars.WorldQuestTracker
     elseif event == "PLAYER_ENTERING_WORLD" then
         C_Timer.After(1, function() self:RefreshQuestRewards() end)
